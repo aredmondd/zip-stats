@@ -111,13 +111,13 @@
   main {
     width: min(1680px, calc(100vw - 48px));
     margin: 0 auto;
-    padding: 224px 72px;
+    padding: 224px 180px;
   }
 
   .card-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px 24px;
+    gap: 48px 48px;
     align-items: start;
   }
 
