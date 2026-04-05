@@ -57,6 +57,8 @@
 </svelte:head>
 
 <main>
+  <h1>Zip Update</h1>
+  <h4>Click your card to learn more</h4>
   {#if route.view === "detail" && currentCard}
     <section class="detail-page">
       <button class="back-link" on:click={goHome}>Back to cards</button>
@@ -99,9 +101,7 @@
   :global(body) {
     font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
     color: #f5f7ff;
-    background:
-      radial-gradient(circle at top, rgba(44, 111, 255, 0.18), transparent 35%),
-      linear-gradient(180deg, #10131d 0%, #171d2a 45%, #0a0e16 100%);
+    background: #191923;
   }
 
   :global(*) {
@@ -111,7 +111,7 @@
   main {
     width: min(1680px, calc(100vw - 48px));
     margin: 0 auto;
-    padding: 224px 180px;
+    padding: 50px 180px;
   }
 
   .card-row {
