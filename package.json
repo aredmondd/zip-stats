@@ -1,0 +1,17 @@
+{
+  "name": "aiden-v-full-art-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "hover-tilt": "^1.0.0",
+    "svelte": "^5.39.6",
+    "vite": "^8.0.3"
+  }
+}
