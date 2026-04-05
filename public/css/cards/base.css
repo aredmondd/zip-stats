@@ -66,45 +66,6 @@
   outline: 1px solid transparent;
 }
 
-.card:not( .interactive ) .card__translater,
-.card:not( .interactive ) .card__rotator,
-.card:not( .interactive ) .card__shine,
-.card:not( .interactive ) .card__glare {
-
-  /* if this card is not in a framework, we can add simply
-    hover effects when it's not "interactive" */
-  transition: all 0.3s ease;
-
-}
-.card:not( .interactive ):hover {
-  
-  --pointer-x: 25% !important;
-  --pointer-y: 10% !important;
-  --card-scale: 1.1 !important;
-  --card-opacity: 1 !important;
-  --translate-x: 0px !important;
-  --translate-y: -10px !important;
-  --rotate-x: 7deg !important;
-  --rotate-y: -19deg !important;
-  --background-x: 44% !important;
-  --background-y: 36% !important;
-  --pointer-from-center: .9 !important;
-  --pointer-from-top: .11 !important;
-  --pointer-from-left: .25 !important;
-  
-}
-
-.card.water       { --card-glow: hsl(192, 97%,  60%); }
-.card.fire        { --card-glow: hsl(9,   81%,  59%); }
-.card.grass       { --card-glow: hsl(96,  81%,  65%); }
-.card.lightning   { --card-glow: hsl(54,  87%,  63%); }
-.card.psychic     { --card-glow: hsl(281, 62%,  58%); }
-.card.fighting    { --card-glow: rgb(145, 90, 39); }
-.card.darkness    { --card-glow: hsl(189, 77%,  27%); }
-.card.metal       { --card-glow: hsl(184, 20%,  70%); }
-.card.dragon      { --card-glow: hsl(51, 60%, 35%); }
-.card.fairy       { --card-glow: hsl(323, 100%, 89%); }
-
 .card,
 .card__rotator {
   aspect-ratio: var(--card-aspect);
@@ -115,12 +76,6 @@
   z-index: calc(var(--card-scale) * 120);
 }
 
-
-.card.active .card__translater,
-.card.active .card__rotator {
-  /* prevent pinch/double-tap zooms on card */
-  touch-action: none;
-}
 
 .card__translater,
 .card__rotator {
@@ -164,7 +119,7 @@ button.card__rotator {
 }
 
 .card__rotator,
-.card.active .card__rotator:focus {
+.card__rotator:focus {
   transition: box-shadow 0.4s ease, opacity .33s ease-out;
   box-shadow: 
     0 0 3px -1px transparent, 
@@ -175,7 +130,6 @@ button.card__rotator {
     0 0 20px 0px transparent;
 }
 
-.card.active .card__rotator,
 .card__rotator:focus {
   box-shadow: 
     0 0 3px -1px white, 
@@ -202,16 +156,9 @@ button.card__rotator {
 .card__rotator img {
   height: auto;
 }
-.card__rotator img:not(.card__back) {
+.card__rotator img {
   -webkit-transform: translate3d(0px, 0px, 0.01px);
   transform: translate3d(0px, 0px, 0.01px);
-}
-
-.card__back {
-  background-color: var(--card-back);
-  -webkit-transform: rotateY(180deg) translateZ(1px);
-  transform: rotateY(180deg) translateZ(1px);
-  backface-visibility: visible;
 }
 
 .card__front,
@@ -225,16 +172,6 @@ button.card__rotator {
   -webkit-transform: translate3d(0px, 0px, 0.01px);
   transform: translate3d(0px, 0px, 0.01px);
 }
-
-.loading .card__front {
-  opacity: 0;
-}
-
-.loading .card__back {
-  -webkit-transform: rotateY(0deg);
-  transform: rotateY(0deg);
-}
-
 
 /**
   
@@ -305,47 +242,4 @@ Shine & Glare Effects
   opacity: var(--card-opacity);
   mix-blend-mode: overlay;
   
-}
-
-
-
-
-
-
-/**
-
-  Masking Effects
-
-**/
-
-.card.masked .card__shine,
-.card.masked .card__shine:before,
-.card.masked .card__shine:after {
-
-  /** masking image for cards which are masked **/
-  -webkit-mask-image: var(--mask);
-  mask-image: var(--mask);
-	-webkit-mask-size: cover;
-  mask-size: cover;
-  -webkit-mask-position: center center;
-  mask-position: center center;
-
-}
-
-.card[data-rarity="rare holo"] .card__glare:after,
-.card[data-rarity="rare holo cosmos"] .card__glare:after,
-.card[data-rarity$="reverse holo"] .card__glare:after {
-  clip-path: var(--clip);
-}
-
-.card[data-rarity="rare holo"][data-subtypes^="stage"] .card__glare:after,
-.card[data-rarity="rare holo cosmos"][data-subtypes^="stage"] .card__glare:after,
-.card[data-rarity$="reverse holo"][data-subtypes^="stage"] .card__glare:after {
-  clip-path: var(--clip-stage);
-}
-
-.card[data-rarity="rare holo"][data-supertype="trainer"] .card__glare:after,
-.card[data-rarity="rare holo cosmos"][data-supertype="trainer"] .card__glare:after,
-.card[data-rarity$="reverse holo"][data-supertype="trainer"] .card__glare:after {
-  clip-path: var(--clip-trainer);
 }

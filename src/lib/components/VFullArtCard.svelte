@@ -1,34 +1,17 @@
 <script>
   import { spring } from "svelte/motion";
-  import { createEventDispatcher } from "svelte";
   import { clamp, round, adjust } from "../helpers/Math.js";
 
   export let image = "/aiden.jpg";
   export let alt = "Aiden card";
-  export let back = "https://tcg.pokemon.com/assets/img/global/tcg-card-back-2x.jpg";
-  export let cardId = 1;
+  export let href = "";
   export let width = 2200;
   export let height = 3000;
 
-  const dispatch = createEventDispatcher();
-
-  const randomSeed = {
-    x: Math.random(),
-    y: Math.random()
-  };
-
-  const cosmosPosition = {
-    x: Math.floor(randomSeed.x * 734),
-    y: Math.floor(randomSeed.y * 1280)
-  };
-
-  let thisCard;
   let rafId = null;
   let pendingSpringUpdate = null;
 
   let interacting = false;
-  let loading = true;
-  let isVisible = document.visibilityState === "visible";
 
   const springInteractSettings = { stiffness: 0.066, damping: 0.25 };
   let springRotate = spring({ x: 0, y: 0 }, springInteractSettings);
@@ -36,10 +19,6 @@
   let springBackground = spring({ x: 50, y: 50 }, springInteractSettings);
 
   const interact = (e) => {
-    if (!isVisible) {
-      return (interacting = false);
-    }
-
     interacting = true;
 
     const $el = e.target;
@@ -114,19 +93,9 @@
     }, delay);
   };
 
-  const selectCard = () => {
-    dispatch("select", { id: cardId });
-  };
-
   const deactivate = () => {
     interactEnd();
-  }
-
-  const staticStyles = `
-    --seedx: ${randomSeed.x};
-    --seedy: ${randomSeed.y};
-    --cosmosbg: ${cosmosPosition.x}px ${cosmosPosition.y}px;
-  `;
+  };
 
   $: dynamicStyles = `
     --pointer-x: ${$springGlare.x}%;
@@ -166,53 +135,50 @@
     springGlare.set(glare);
   };
 
-  document.addEventListener("visibilitychange", () => {
-    isVisible = document.visibilityState === "visible";
-  });
-
-  const imageLoader = () => {
-    loading = false;
-  };
-
 </script>
 
 <div
-  class="card demo-card / interactive /"
+  class="card demo-card interactive"
   class:interacting
-  class:loading
-  data-number="001"
-  data-set="demo"
-  data-subtypes="v"
   data-supertype="pokémon"
   data-rarity="rare ultra"
-  data-trainer-gallery={false}
   style={dynamicStyles}
-  bind:this={thisCard}
 >
   <div class="card__translater">
-    <button
-      class="card__rotator"
-      on:click={selectCard}
-      on:pointermove={interact}
-      on:mouseout={interactEnd}
-      on:blur={deactivate}
-      aria-label={alt}
-      tabindex="0"
-      type="button"
-    >
-      <img
-        class="card__back"
-        src={back}
-        alt="The back of a Pokemon Card, a Pokeball in the center with Pokemon logo above and below"
-        loading="lazy"
-        width={width}
-        height={height}
-      />
-      <div class="card__front" style={staticStyles}>
+    {#if href}
+      <a
+        class="card__rotator card__link"
+        href={href}
+        on:pointermove={interact}
+        on:mouseout={interactEnd}
+        on:blur={deactivate}
+        aria-label={alt}
+      >
+        <div class="card__front">
+          <img
+            src={image}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            width={width}
+            height={height}
+          />
+          <div class="card__shine"></div>
+          <div class="card__glare"></div>
+        </div>
+      </a>
+    {:else}
+      <button
+        class="card__rotator"
+        aria-label={alt}
+        type="button"
+        on:pointermove={interact}
+        on:mouseout={interactEnd}
+        on:blur={deactivate}
+      >
         <img
           src={image}
           alt={alt}
-          on:load={imageLoader}
           loading="lazy"
           decoding="async"
           width={width}
@@ -220,8 +186,8 @@
         />
         <div class="card__shine"></div>
         <div class="card__glare"></div>
-      </div>
-    </button>
+      </button>
+    {/if}
   </div>
 </div>
 
@@ -245,6 +211,11 @@
   .demo-card {
     width: 100%;
     margin: 0 auto;
+  }
+
+  .card__link {
+    color: inherit;
+    text-decoration: none;
   }
 
   .demo-card :global(img) {

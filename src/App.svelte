@@ -21,10 +21,6 @@
     route = { view: "home", cardId: null };
   };
 
-  const goToCard = (id) => {
-    window.location.hash = `/card/${id}`;
-  };
-
   const goHome = () => {
     window.location.hash = "/";
   };
@@ -53,18 +49,14 @@
       <button class="back-link" on:click={goHome}>Back to cards</button>
       <p class="detail-label">{currentCard.title}</p>
       <div class="detail-card">
-        <VFullArtCard cardId={currentCard.id} alt={currentCard.title} on:select={() => {}} />
+        <VFullArtCard alt={currentCard.title} />
       </div>
     </section>
   {:else}
     <section class="card-row" aria-label="Six Aiden cards">
       {#each cards as card}
         <div class="card-stack">
-          <VFullArtCard
-            cardId={card.id}
-            alt={card.title}
-            on:select={() => goToCard(card.id)}
-          />
+          <VFullArtCard alt={card.title} href={`#/card/${card.id}`} />
         </div>
       {/each}
     </section>
