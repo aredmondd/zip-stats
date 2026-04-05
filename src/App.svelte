@@ -7,7 +7,6 @@
     title: `Card ${index + 1}`
   }));
 
-  let selectedCardId = null;
   let route = { view: "home", cardId: null };
 
   const readRoute = () => {
@@ -16,19 +15,10 @@
 
     if (match) {
       route = { view: "detail", cardId: Number(match[1]) };
-      selectedCardId = null;
       return;
     }
 
     route = { view: "home", cardId: null };
-  };
-
-  const openCard = (id) => {
-    selectedCardId = id;
-  };
-
-  const closeCard = () => {
-    selectedCardId = null;
   };
 
   const goToCard = (id) => {
@@ -37,7 +27,6 @@
 
   const goHome = () => {
     window.location.hash = "/";
-    selectedCardId = null;
   };
 
   $: currentCard = cards.find((card) => card.id === route.cardId) ?? null;
@@ -68,24 +57,14 @@
       </div>
     </section>
   {:else}
-    {#if selectedCardId !== null}
-      <button class="backdrop" aria-label="Close selected card" on:click={closeCard}></button>
-    {/if}
-
     <section class="card-row" aria-label="Six Aiden cards">
       {#each cards as card}
-        <div class:selected={selectedCardId === card.id} class="card-stack">
+        <div class="card-stack">
           <VFullArtCard
             cardId={card.id}
             alt={card.title}
-            on:select={() => openCard(card.id)}
+            on:select={() => goToCard(card.id)}
           />
-
-          {#if selectedCardId === card.id}
-            <button class="player-link" on:click={() => goToCard(card.id)}>
-              View {card.title}
-            </button>
-          {/if}
         </div>
       {/each}
     </section>
@@ -129,11 +108,6 @@
     justify-items: center;
   }
 
-  .card-stack.selected {
-    z-index: 3;
-  }
-
-  .player-link,
   .back-link {
     border: 1px solid rgba(255, 255, 255, 0.22);
     background: rgba(255, 255, 255, 0.1);
@@ -145,18 +119,8 @@
     backdrop-filter: blur(16px);
   }
 
-  .player-link:hover,
   .back-link:hover {
     background: rgba(255, 255, 255, 0.16);
-  }
-
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    border: 0;
-    background: rgba(0, 0, 0, 0.48);
-    cursor: default;
   }
 
   .detail-page {
