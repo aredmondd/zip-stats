@@ -1,8 +1,6 @@
 <script>
   import { spring } from "svelte/motion";
   import { createEventDispatcher } from "svelte";
-  import { activeCard } from "../stores/activeCard.js";
-  import { orientation, resetBaseOrientation } from "../stores/orientation.js";
   import { clamp, round, adjust } from "../helpers/Math.js";
 
   export let image = "/aiden.jpg";
@@ -25,31 +23,20 @@
   };
 
   let thisCard;
-  let repositionTimer;
   let rafId = null;
   let pendingSpringUpdate = null;
 
-  let active = false;
   let interacting = false;
-  let firstPop = true;
   let loading = true;
   let isVisible = document.visibilityState === "visible";
 
   const springInteractSettings = { stiffness: 0.066, damping: 0.25 };
-  const springPopoverSettings = { stiffness: 0.033, damping: 0.45 };
   let springRotate = spring({ x: 0, y: 0 }, springInteractSettings);
   let springGlare = spring({ x: 50, y: 50, o: 0 }, springInteractSettings);
   let springBackground = spring({ x: 50, y: 50 }, springInteractSettings);
-  let springRotateDelta = spring({ x: 0, y: 0 }, springPopoverSettings);
-  let springTranslate = spring({ x: 0, y: 0 }, springPopoverSettings);
-  let springScale = spring(1, springPopoverSettings);
 
   const interact = (e) => {
     if (!isVisible) {
-      return (interacting = false);
-    }
-
-    if ($activeCard && $activeCard !== thisCard) {
       return (interacting = false);
     }
 
@@ -128,78 +115,11 @@
   };
 
   const selectCard = () => {
-    if ($activeCard && $activeCard === thisCard) {
-      $activeCard = undefined;
-    } else {
-      $activeCard = thisCard;
-      resetBaseOrientation();
-    }
-
     dispatch("select", { id: cardId });
   };
 
   const deactivate = () => {
     interactEnd();
-    $activeCard = undefined;
-  };
-
-  const reposition = () => {
-    clearTimeout(repositionTimer);
-    repositionTimer = setTimeout(() => {
-      if ($activeCard && $activeCard === thisCard) {
-        setCenter();
-      }
-    }, 300);
-  };
-
-  const setCenter = () => {
-    const rect = thisCard.getBoundingClientRect();
-    const view = document.documentElement;
-
-    const delta = {
-      x: round(view.clientWidth / 2 - rect.x - rect.width / 2),
-      y: round(view.clientHeight / 2 - rect.y - rect.height / 2)
-    };
-    springTranslate.set({
-      x: delta.x,
-      y: delta.y
-    });
-  };
-
-  const popover = () => {
-    const rect = thisCard.getBoundingClientRect();
-    let delay = 100;
-    let scaleW = (window.innerWidth / rect.width) * 0.9;
-    let scaleH = (window.innerHeight / rect.height) * 0.9;
-    let scaleF = 1.75;
-    setCenter();
-    if (firstPop) {
-      delay = 1000;
-      springRotateDelta.set({
-        x: 360,
-        y: 0
-      });
-    }
-    firstPop = false;
-    springScale.set(Math.min(scaleW, scaleH, scaleF));
-    interactEnd(null, delay);
-  };
-
-  const retreat = () => {
-    springScale.set(1, { soft: true });
-    springTranslate.set({ x: 0, y: 0 }, { soft: true });
-    springRotateDelta.set({ x: 0, y: 0 }, { soft: true });
-    interactEnd(null, 100);
-  };
-
-  $: {
-    if ($activeCard && $activeCard === thisCard) {
-      popover();
-      active = true;
-    } else {
-      retreat();
-      active = false;
-    }
   }
 
   const staticStyles = `
@@ -224,41 +144,14 @@
     --pointer-from-top: ${$springGlare.y / 100};
     --pointer-from-left: ${$springGlare.x / 100};
     --card-opacity: ${$springGlare.o};
-    --rotate-x: ${$springRotate.x + $springRotateDelta.x}deg;
-    --rotate-y: ${$springRotate.y + $springRotateDelta.y}deg;
+    --rotate-x: ${$springRotate.x}deg;
+    --rotate-y: ${$springRotate.y}deg;
     --background-x: ${$springBackground.x}%;
     --background-y: ${$springBackground.y}%;
-    --card-scale: ${$springScale};
-    --translate-x: ${$springTranslate.x}px;
-    --translate-y: ${$springTranslate.y}px;
+    --card-scale: 1;
+    --translate-x: 0px;
+    --translate-y: 0px;
   `;
-
-  const orientate = (e) => {
-    const x = e.relative.gamma;
-    const y = e.relative.beta;
-    const limit = { x: 16, y: 18 };
-
-    const degrees = {
-      x: clamp(x, -limit.x, limit.x),
-      y: clamp(y, -limit.y, limit.y)
-    };
-
-    updateSprings(
-      {
-        x: adjust(degrees.x, -limit.x, limit.x, 37, 63),
-        y: adjust(degrees.y, -limit.y, limit.y, 33, 67)
-      },
-      {
-        x: round(degrees.x * -1),
-        y: round(degrees.y)
-      },
-      {
-        x: adjust(degrees.x, -limit.x, limit.x, 0, 100),
-        y: adjust(degrees.y, -limit.y, limit.y, 0, 100),
-        o: 1
-      }
-    );
-  };
 
   const updateSprings = (background, rotate, glare) => {
     springBackground.stiffness = springInteractSettings.stiffness;
@@ -273,13 +166,6 @@
     springGlare.set(glare);
   };
 
-  $: {
-    if ($activeCard && $activeCard === thisCard) {
-      interacting = true;
-      orientate($orientation);
-    }
-  }
-
   document.addEventListener("visibilitychange", () => {
     isVisible = document.visibilityState === "visible";
   });
@@ -290,11 +176,8 @@
 
 </script>
 
-<svelte:window on:scroll={reposition} />
-
 <div
   class="card demo-card / interactive /"
-  class:active
   class:interacting
   class:loading
   data-number="001"
