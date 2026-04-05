@@ -1,6 +1,6 @@
 <script>
   import { spring } from "svelte/motion";
-  import { onMount } from "svelte";
+  import { createEventDispatcher } from "svelte";
   import { activeCard } from "../stores/activeCard.js";
   import { orientation, resetBaseOrientation } from "../stores/orientation.js";
   import { clamp, round, adjust } from "../helpers/Math.js";
@@ -8,6 +8,11 @@
   export let image = "/aiden.jpg";
   export let alt = "Aiden card";
   export let back = "https://tcg.pokemon.com/assets/img/global/tcg-card-back-2x.jpg";
+  export let cardId = 1;
+  export let width = 2200;
+  export let height = 3000;
+
+  const dispatch = createEventDispatcher();
 
   const randomSeed = {
     x: Math.random(),
@@ -122,13 +127,15 @@
     }, delay);
   };
 
-  const activate = () => {
+  const selectCard = () => {
     if ($activeCard && $activeCard === thisCard) {
       $activeCard = undefined;
     } else {
       $activeCard = thisCard;
       resetBaseOrientation();
     }
+
+    dispatch("select", { id: cardId });
   };
 
   const deactivate = () => {
@@ -281,7 +288,6 @@
     loading = false;
   };
 
-  onMount(() => {});
 </script>
 
 <svelte:window on:scroll={reposition} />
@@ -303,7 +309,7 @@
   <div class="card__translater">
     <button
       class="card__rotator"
-      on:click={activate}
+      on:click={selectCard}
       on:pointermove={interact}
       on:mouseout={interactEnd}
       on:blur={deactivate}
@@ -316,8 +322,8 @@
         src={back}
         alt="The back of a Pokemon Card, a Pokeball in the center with Pokemon logo above and below"
         loading="lazy"
-        width="660"
-        height="921"
+        width={width}
+        height={height}
       />
       <div class="card__front" style={staticStyles}>
         <img
@@ -325,8 +331,9 @@
           alt={alt}
           on:load={imageLoader}
           loading="lazy"
-          width="660"
-          height="921"
+          decoding="async"
+          width={width}
+          height={height}
         />
         <div class="card__shine"></div>
         <div class="card__glare"></div>
@@ -353,7 +360,11 @@
   }
 
   .demo-card {
-    width: min(100%, 240px);
+    width: 100%;
     margin: 0 auto;
+  }
+
+  .demo-card :global(img) {
+    image-rendering: auto;
   }
 </style>

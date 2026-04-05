@@ -1,10 +1,55 @@
 <script>
+  import { onMount } from "svelte";
   import VFullArtCard from "./lib/components/VFullArtCard.svelte";
 
   const cards = Array.from({ length: 6 }, (_, index) => ({
     id: index + 1,
-    title: `Aiden V Full Art ${index + 1}`
+    title: `Card ${index + 1}`
   }));
+
+  let selectedCardId = null;
+  let route = { view: "home", cardId: null };
+
+  const readRoute = () => {
+    const hash = window.location.hash.replace(/^#/, "");
+    const match = hash.match(/^\/card\/(\d+)$/);
+
+    if (match) {
+      route = { view: "detail", cardId: Number(match[1]) };
+      selectedCardId = null;
+      return;
+    }
+
+    route = { view: "home", cardId: null };
+  };
+
+  const openCard = (id) => {
+    selectedCardId = id;
+  };
+
+  const closeCard = () => {
+    selectedCardId = null;
+  };
+
+  const goToCard = (id) => {
+    window.location.hash = `/card/${id}`;
+  };
+
+  const goHome = () => {
+    window.location.hash = "/";
+    selectedCardId = null;
+  };
+
+  $: currentCard = cards.find((card) => card.id === route.cardId) ?? null;
+
+  onMount(() => {
+    readRoute();
+    window.addEventListener("hashchange", readRoute);
+
+    return () => {
+      window.removeEventListener("hashchange", readRoute);
+    };
+  });
 </script>
 
 <svelte:head>
@@ -12,20 +57,37 @@
 </svelte:head>
 
 <main>
-  <section class="hero">
-    <p class="eyebrow">Standalone Svelte demo</p>
-    <h1>V full art hover cards</h1>
-    <p class="lede">
-      This app mirrors the original selector-driven setup: the card stays flat at rest, and the
-      original <code>v-full-art.css</code> treatment appears when the card is hovered.
-    </p>
-  </section>
+  {#if route.view === "detail" && currentCard}
+    <section class="detail-page">
+      <button class="back-link" on:click={goHome}>Back to cards</button>
+      <p class="detail-label">{currentCard.title}</p>
+      <div class="detail-card">
+        <VFullArtCard cardId={currentCard.id} alt={currentCard.title} on:select={() => {}} />
+      </div>
+    </section>
+  {:else}
+    {#if selectedCardId !== null}
+      <button class="backdrop" aria-label="Close selected card" on:click={closeCard}></button>
+    {/if}
 
-  <section class="card-row" aria-label="Six Aiden cards">
-    {#each cards as card}
-      <VFullArtCard alt={card.title} />
-    {/each}
-  </section>
+    <section class="card-row" aria-label="Six Aiden cards">
+      {#each cards as card}
+        <div class:selected={selectedCardId === card.id} class="card-stack">
+          <VFullArtCard
+            cardId={card.id}
+            alt={card.title}
+            on:select={() => openCard(card.id)}
+          />
+
+          {#if selectedCardId === card.id}
+            <button class="player-link" on:click={() => goToCard(card.id)}>
+              View {card.title}
+            </button>
+          {/if}
+        </div>
+      {/each}
+    </section>
+  {/if}
 </main>
 
 <style>
@@ -47,72 +109,93 @@
   }
 
   main {
-    width: min(1500px, calc(100vw - 48px));
+    width: min(1680px, calc(100vw - 48px));
     margin: 0 auto;
-    padding: 56px 0 72px;
-  }
-
-  .hero {
-    max-width: 720px;
-    margin-bottom: 32px;
-  }
-
-  .eyebrow {
-    margin: 0 0 10px;
-    color: #8eb1ff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2.25rem, 5vw, 4.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.05em;
-  }
-
-  .lede {
-    max-width: 58ch;
-    margin: 14px 0 0;
-    color: rgba(245, 247, 255, 0.76);
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-
-  code {
-    font-family: "SFMono-Regular", Consolas, monospace;
+    padding: 224px 72px;
   }
 
   .card-row {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
     align-items: start;
   }
 
-  @media (max-width: 1400px) {
+  .card-stack {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+
+  .card-stack.selected {
+    z-index: 3;
+  }
+
+  .player-link,
+  .back-link {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+    backdrop-filter: blur(16px);
+  }
+
+  .player-link:hover,
+  .back-link:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    border: 0;
+    background: rgba(0, 0, 0, 0.48);
+    cursor: default;
+  }
+
+  .detail-page {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    min-height: calc(100vh - 128px);
+    align-content: start;
+  }
+
+  .detail-label {
+    margin: 0;
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .detail-card {
+    width: min(540px, 100%);
+  }
+
+  @media (max-width: 1100px) {
     .card-row {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 780px) {
+  @media (max-width: 720px) {
     main {
-      width: min(100vw - 24px, 560px);
+      width: min(100vw - 24px, 620px);
       padding-top: 32px;
     }
 
     .card-row {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .card-row {
       grid-template-columns: 1fr;
+    }
+
+    .detail-card {
+      width: min(420px, 100%);
     }
   }
 </style>
