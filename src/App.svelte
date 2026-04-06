@@ -2,10 +2,14 @@
   import { onMount } from "svelte";
   import VFullArtCard from "./lib/components/VFullArtCard.svelte";
 
-  const cards = Array.from({ length: 6 }, (_, index) => ({
-    id: index + 1,
-    title: `Card ${index + 1}`
-  }));
+  const cards = [
+    { id: 1, title: "Blanco", image: "/cards/blanco_final.png" },
+    { id: 2, title: "Ellie", image: "/cards/ellie_final.png" },
+    { id: 3, title: "James", image: "/cards/james_final.png" },
+    { id: 4, title: "Luke", image: "/cards/luke_final.png" },
+    { id: 5, title: "Moose", image: "/cards/moose_final.png" },
+    { id: 6, title: "Red", image: "/cards/red_final.png" }
+  ];
 
   let route = { view: "home", cardId: null };
 
@@ -49,14 +53,14 @@
       <button class="back-link" on:click={goHome}>Back to cards</button>
       <p class="detail-label">{currentCard.title}</p>
       <div class="detail-card">
-        <VFullArtCard alt={currentCard.title} />
+        <VFullArtCard image={currentCard.image} alt={currentCard.title} />
       </div>
     </section>
   {:else}
     <section class="card-row" aria-label="Six Aiden cards">
       {#each cards as card}
         <div class="card-stack">
-          <VFullArtCard alt={card.title} href={`#/card/${card.id}`} />
+          <VFullArtCard image={card.image} alt={card.title} href={`#/card/${card.id}`} />
         </div>
       {/each}
     </section>
