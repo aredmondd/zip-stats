@@ -46,8 +46,6 @@
 </svelte:head>
 
 <main>
-  <h1>Zip Update</h1>
-  <h4>Click your card to learn more</h4>
   {#if route.view === "detail" && currentCard}
     <section class="detail-page">
       <button class="back-link" on:click={goHome}>Back to cards</button>
