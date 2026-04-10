@@ -1,4 +1,5 @@
 <script>
+  import { createEventDispatcher } from "svelte";
   import { spring } from "svelte/motion";
   import { clamp, round, adjust } from "../helpers/Math.js";
 
@@ -7,6 +8,8 @@
   export let href = "";
   export let width = 2200;
   export let height = 3000;
+
+  const dispatch = createEventDispatcher();
 
   let rafId = null;
   let pendingSpringUpdate = null;
@@ -97,6 +100,15 @@
     interactEnd();
   };
 
+  const handleNavigate = (event) => {
+    if (!href) {
+      return;
+    }
+
+    event.preventDefault();
+    dispatch("navigate", { href });
+  };
+
   $: dynamicStyles = `
     --pointer-x: ${$springGlare.x}%;
     --pointer-y: ${$springGlare.y}%;
@@ -149,6 +161,7 @@
       <a
         class="card__rotator card__link"
         href={href}
+        on:click={handleNavigate}
         on:pointermove={interact}
         on:mouseout={interactEnd}
         on:blur={deactivate}
