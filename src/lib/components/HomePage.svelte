@@ -5,15 +5,12 @@
   export let onNavigate;
 </script>
 
+<div class="heading-thing">
+    <h1>Welcome to <span class="orange-text">Zip Recap #4!</span></h1>
+    <h3>click on your player card to learn more ...or keep scrolling to see stats about the entire group!</h3>
+    <h3>left number = # of days played, right number = rank by average time</h3>
+</div>
 <section class="home-page" aria-label="Player cards">
-  <div class="home-copy">
-    <p class="eyebrow">Zip Recap #4</p>
-    <h1>Pick a card page</h1>
-    <p class="lede">
-      Every player now gets their own route with the same layout, powered by shared JSON data.
-    </p>
-  </div>
-
   <div class="card-row">
     {#each cards as card}
       <div class="card-stack">
@@ -23,9 +20,6 @@
           href={`/card/${card.slug}`}
           on:navigate={() => onNavigate?.(`/card/${card.slug}`)}
         />
-        <a class="card-name" href={`/card/${card.slug}`} on:click|preventDefault={() => onNavigate?.(`/card/${card.slug}`)}>
-          {card.title}
-        </a>
       </div>
     {/each}
   </div>
@@ -37,20 +31,22 @@
     gap: 2.5rem;
   }
 
-  .home-copy {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 42rem;
+  .orange-text {
+    color: #ff5b14;
   }
 
-  .eyebrow {
-    margin: 0;
-    color: #ff9a7a;
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .heading-thing {
+    margin-bottom: 50px;
+    text-align: center;
   }
+
+  .heading-thing > h3 {
+    opacity: 0.6;
+    font-weight: 400;
+    font-size: 15px;
+    margin-bottom: -10px;
+  }
+
 
   h1 {
     margin: 0;

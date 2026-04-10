@@ -18,28 +18,27 @@
     </div>
 
     <div class="card-content">
-      <div class="heading">
-        <p class="eyebrow">Player page</p>
-        <h1>{card.title}</h1>
-      </div>
+      <div>
+          <div class="card-header">
+                <h1>{card.title}</h1>
+                <button class="filter-pill">Download my playing card!</button>
+          </div>
 
-      <div class="filter-row" aria-label="Stat filters">
-        {#each filters as filter}
-          <button class:active={filter === "All"} class="filter-pill" type="button">
-            {filter}
-          </button>
-        {/each}
-      </div>
+          <div class="stats-block">
+            <h4>Games played: <strong>{card.stats.gamesPlayed}</strong></h4>
+            <h4>Perfect games: <strong>{card.stats.perfectGames}</strong></h4>
+            <h4>Average time: <strong>{card.stats.average}</strong></h4>
+            <h4>Fastest: <strong>{card.stats.fastest}</strong></h4>
+            <h4>Slowest: <strong>{card.stats.slowest}</strong></h4>
+            <h4>Mode: <strong>{card.stats.mode}</strong></h4>
+            <h4>Consistency Rating: <strong>{card.stats.consistencyRating}</strong></h4>
+            <h4>Days played: <strong>{card.stats.daysPlayed}</strong></h4>
 
-      <div class="stats-block">
-        <h4>Number of games played*: <strong>{card.stats.gamesPlayed}</strong></h4>
-        <h4>Number of perfect games: <strong>{card.stats.perfectGames}</strong></h4>
-        <h4>Average: <strong>{card.stats.average}</strong></h4>
-        <h4>Fastest: <strong>{card.stats.fastest}</strong></h4>
-        <h4>Slowest: <strong>{card.stats.slowest}</strong></h4>
-        <h4>Mode: <strong>{card.stats.mode}</strong></h4>
-        <h4>Consistency Rating: <strong>{card.stats.consistencyRating}</strong></h4>
-        <h4>Days played: <strong>{card.stats.daysPlayed}</strong></h4>
+            <h4>Total time played: {card.stats.totalTime}</h4>
+            <h4>Total backtracks: {card.stats.totalBacktracks}</h4>
+            <h4>Average time of day played: {card.stats.averageTimeOfDay}</h4>
+            <h4>Average backtracks:{card.stats.backtracks}</h4>
+          </div>
       </div>
 
       <div class="notes-panel">
@@ -59,6 +58,13 @@
   .card-page {
     display: grid;
     gap: 1.5rem;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
   }
 
   .back-link {
@@ -99,23 +105,10 @@
   }
 
   .card-content {
-    display: grid;
-    gap: 1.5rem;
-    padding: 0.5rem 0.5rem 0.5rem 0;
-  }
-
-  .heading {
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .eyebrow {
-    margin: 0;
-    color: var(--accent);
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
   }
 
   h1 {
@@ -144,8 +137,7 @@
     transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
   }
 
-  .filter-pill:hover,
-  .filter-pill.active {
+  .filter-pill:hover{
     background: color-mix(in srgb, var(--accent) 75%, white 5%);
     border-color: transparent;
     color: #1b1210;
@@ -155,6 +147,7 @@
   .stats-block {
     display: grid;
     gap: 0.6rem;
+    opacity: 0.6;
     color: #fff7ef;
   }
 
