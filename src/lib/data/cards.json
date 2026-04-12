@@ -5,15 +5,15 @@
     "title": "Blanco",
     "image": "/cards/blanco_final.png",
     "accent": "#ff6b57",
-    "summary": "Blanco stayed remarkably locked in through this stretch, with elite attendance and a steady average that kept the floor high nearly every week.",
+    "summary": "Blanco put together the best average in the group, staying locked in with elite attendance and the lowest score floor — nearly every week, the ceiling stayed right where it needed to be.",
     "awards": [
-      "Most reliable closer",
-      "Fast-start specialist",
-      "Nearly perfect attendance"
+      "Best average in the group",
+      "Nearly perfect attendance",
+      "Lowest score floor"
     ],
     "stats": {
       "gamesPlayed": 243,
-      "perfectGames": 3,
+      "perfectGames": 4,
       "average": 15.87,
       "fastest": "0:03",
       "slowest": "2:45",
@@ -34,11 +34,11 @@
     "title": "Ellie",
     "image": "/cards/ellie_final.png",
     "accent": "#f28d35",
-    "summary": "Ellie put together a strong volume run with a dependable middle range, making her one of the steadiest week-to-week performers in the group.",
+    "summary": "Ellie built up strong volume across the stretch with one of the lowest backtrack rates in the group, making her one of the steadiest week-to-week performers even without a perfect game on the sheet.",
     "awards": [
-      "Steadiest streak builder",
+      "Second-lowest backtrack rate",
       "High-volume grinder",
-      "Quietly dominant"
+      "No wasted moves"
     ],
     "stats": {
       "gamesPlayed": 192,
@@ -52,7 +52,9 @@
       "avgBacktracks": 2.35,
       "medianTimeOfDay": "09:59",
       "daysActive": 226,
-      "daysMissed": 35
+      "daysMissed": 35,
+      "totalBacktracks": 449,
+      "totalTime": 4351
     }
   },
   {
@@ -61,8 +63,12 @@
     "title": "James",
     "image": "/cards/james_final.png",
     "accent": "#69b578",
-    "summary": "James combined perfect attendance with top-end speed, giving him one of the most complete all-around recap profiles on the board.",
-    "awards": ["Ironman award", "Fastest hands", "Best all-around form"],
+    "summary": "James brought the earliest median start time and nearly perfect attendance, logging one of the most complete all-around profiles — the kind of player who shows up every day and gets it done before anyone else is awake.",
+    "awards": [
+      "Ironman award",
+      "Earliest bird in the group",
+      "Best all-around profile"
+    ],
     "stats": {
       "gamesPlayed": 243,
       "perfectGames": 2,
@@ -86,8 +92,8 @@
     "title": "Luke",
     "image": "/cards/luke_final.png",
     "accent": "#5ea8ff",
-    "summary": "Luke's page tells the story of a player with serious upside, mixing efficient low scores with enough volume to stay in the conversation all season.",
-    "awards": ["Upside pick", "Balanced scorer", "Sneaky efficient"],
+    "summary": "Luke's page is defined by variance — the highest consistency rating in the group cuts both ways, with real upside flashes mixed in with the rough patches. Two perfect games show the ceiling is there when it clicks.",
+    "awards": ["Highest variance player", "Most missed days", "Sneaky upside"],
     "stats": {
       "gamesPlayed": 178,
       "perfectGames": 2,
@@ -111,8 +117,12 @@
     "title": "Moose",
     "image": "/cards/moose_final.png",
     "accent": "#9b7bff",
-    "summary": "Moose had a more swingy run, but the upside flashes were real and the best days on the sheet show just how dangerous the ceiling can be.",
-    "awards": ["Highest variance", "Pop-off potential", "Momentum player"],
+    "summary": "Moose played the fewest games but led the entire group in perfect games, edging out Red by one despite playing over a hundred fewer games. The lowest backtrack rate on the board tells the story: when Moose shows up, the approach is clean and the ceiling is real.",
+    "awards": [
+      "Most perfect games",
+      "Lowest backtrack rate",
+      "Highest pop-off potential"
+    ],
     "stats": {
       "gamesPlayed": 139,
       "perfectGames": 10,
@@ -136,11 +146,11 @@
     "title": "Red",
     "image": "/cards/red_final.png",
     "accent": "#e4547a",
-    "summary": "Red paired strong attendance with a sharp average, landing in that sweet spot where pressure moments still felt very manageable.",
+    "summary": "Red logged the most games played in the group and the earliest median start time — a 7:41am daily habit that powered top-tier attendance, nine perfect games, and a presence that never let up all season.",
     "awards": [
-      "Clutch performer",
-      "Top-tier attendance",
-      "Pressure-proof pace"
+      "Most games played",
+      "Earliest median start time",
+      "Nine perfect games"
     ],
     "stats": {
       "gamesPlayed": 248,

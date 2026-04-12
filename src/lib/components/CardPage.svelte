@@ -5,6 +5,17 @@
   export let onNavigate;
 
   const filters = ["7 days", "14 days", "30 days", "60 days", "90 days", "Since Last Recap", "All"];
+
+    function formatTime(seconds) {
+        if (seconds < 3600) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        return `${h}h ${m}m`;
+    }
 </script>
 
 <section class="card-page" style={`--accent:${card.accent};`}>
@@ -25,19 +36,19 @@
           </div>
 
           <div class="stats-block">
-            <h4>Games played: <strong>{card.stats.gamesPlayed}</strong></h4>
-            <h4>Perfect games: <strong>{card.stats.perfectGames}</strong></h4>
-            <h4>Average time: <strong>{card.stats.average}</strong></h4>
-            <h4>Fastest: <strong>{card.stats.fastest}</strong></h4>
-            <h4>Slowest: <strong>{card.stats.slowest}</strong></h4>
-            <h4>Mode: <strong>{card.stats.mode}</strong></h4>
-            <h4>Consistency Rating: <strong>{card.stats.consistencyRating}</strong></h4>
-            <h4>Days played: <strong>{card.stats.daysPlayed}</strong></h4>
-
-            <h4>Total time played: {card.stats.totalTime}</h4>
-            <h4>Total backtracks: {card.stats.totalBacktracks}</h4>
-            <h4>Average time of day played: {card.stats.medianTimeOfDay}</h4>
-            <h4>Average backtracks: {card.stats.avgBacktracks}</h4>
+            <h4>Games played: <span class="orange-text">{card.stats.gamesPlayed}</span></h4>
+            <h4>Perfect games: <span class="orange-text">{card.stats.perfectGames}</span></h4>
+            <h4>Average time: <span class="orange-text">{card.stats.average}</span></h4>
+            <h4>Fastest: <span class="orange-text">{card.stats.fastest}</span></h4>
+            <h4>Slowest: <span class="orange-text">{card.stats.slowest}</span></h4>
+            <h4>Mode: <span class="orange-text">{card.stats.mode}</span></h4>
+            <h4>Consistency Rating: <span class="orange-text">{card.stats.consistencyRating}</span></h4>
+            <h4>Days played: <span class="orange-text">{card.stats.daysPlayed}</span></h4>
+            <span class="newtext">New Data Points!</span>
+            <h4>Total time played: <span class="orange-text" >{formatTime(card.stats.totalTime)}</span></h4>
+            <h4>Average backtracks: <span class="orange-text" >{card.stats.avgBacktracks}</span></h4>
+            <h4>Total backtracks: <span class="orange-text" >{card.stats.totalBacktracks}</span></h4>
+            <h4>Median time of day played: <span class="orange-text" >{card.stats.medianTimeOfDay}</span></h4>
           </div>
       </div>
 
@@ -55,6 +66,13 @@
 </section>
 
 <style>
+
+    .newtext {
+        font-style: italic;
+        padding-top: 10px ;
+        color: #CFFDBC;
+    }
+
   .card-page {
     display: grid;
     gap: 1.5rem;
@@ -147,14 +165,13 @@
   .stats-block {
     display: grid;
     gap: 0.6rem;
-    opacity: 0.6;
-    color: #fff7ef;
   }
 
   .stats-block h4 {
     margin: 0;
     font-size: 1.08rem;
     font-weight: 500;
+    color: rgba(255, 247, 239, 0.6);
   }
 
   .stats-block strong {
@@ -194,6 +211,13 @@
     font-size: 0.95rem;
     font-weight: 700;
   }
+
+    .orange-text {
+        color: #ff5b14;
+        opacity: 0.8;
+        font-weight: bold;
+
+    }
 
   @media (max-width: 980px) {
     .page-shell {
