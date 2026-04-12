@@ -36,8 +36,8 @@
 
             <h4>Total time played: {card.stats.totalTime}</h4>
             <h4>Total backtracks: {card.stats.totalBacktracks}</h4>
-            <h4>Average time of day played: {card.stats.averageTimeOfDay}</h4>
-            <h4>Average backtracks:{card.stats.backtracks}</h4>
+            <h4>Average time of day played: {card.stats.medianTimeOfDay}</h4>
+            <h4>Average backtracks: {card.stats.avgBacktracks}</h4>
           </div>
       </div>
 

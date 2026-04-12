@@ -5,22 +5,28 @@
     "title": "Blanco",
     "image": "/cards/blanco_final.png",
     "accent": "#ff6b57",
-    "stats": {
-      "gamesPlayed": 239,
-      "perfectGames": 8,
-      "average": 23.81,
-      "fastest": "0:04",
-      "slowest": "2:53",
-      "mode": "8 (8 times)",
-      "consistencyRating": 31.03,
-      "daysPlayed": "239 / 243 (98.4%)"
-    },
     "summary": "Blanco stayed remarkably locked in through this stretch, with elite attendance and a steady average that kept the floor high nearly every week.",
     "awards": [
       "Most reliable closer",
       "Fast-start specialist",
       "Nearly perfect attendance"
-    ]
+    ],
+    "stats": {
+      "gamesPlayed": 243,
+      "perfectGames": 3,
+      "average": 15.87,
+      "fastest": "0:03",
+      "slowest": "2:45",
+      "mode": "6 (24 times)",
+      "consistencyRating": 15.7,
+      "daysPlayed": "242 / 245 (98.8%)",
+      "avgBacktracks": 2.45,
+      "medianTimeOfDay": "09:21",
+      "daysActive": 245,
+      "daysMissed": 3,
+      "totalBacktracks": 584,
+      "totalTime": 3857
+    }
   },
   {
     "id": 2,
@@ -28,22 +34,26 @@
     "title": "Ellie",
     "image": "/cards/ellie_final.png",
     "accent": "#f28d35",
-    "stats": {
-      "gamesPlayed": 226,
-      "perfectGames": 5,
-      "average": 27.14,
-      "fastest": "0:06",
-      "slowest": "3:18",
-      "mode": "11 (10 times)",
-      "consistencyRating": 28.42,
-      "daysPlayed": "226 / 243 (93.0%)"
-    },
     "summary": "Ellie put together a strong volume run with a dependable middle range, making her one of the steadiest week-to-week performers in the group.",
     "awards": [
       "Steadiest streak builder",
       "High-volume grinder",
       "Quietly dominant"
-    ]
+    ],
+    "stats": {
+      "gamesPlayed": 192,
+      "perfectGames": 0,
+      "average": 22.66,
+      "fastest": "0:05",
+      "slowest": "2:08",
+      "mode": "9 (13 times)",
+      "consistencyRating": 20.47,
+      "daysPlayed": "191 / 226 (84.5%)",
+      "avgBacktracks": 2.35,
+      "medianTimeOfDay": "09:59",
+      "daysActive": 226,
+      "daysMissed": 35
+    }
   },
   {
     "id": 3,
@@ -51,22 +61,24 @@
     "title": "James",
     "image": "/cards/james_final.png",
     "accent": "#69b578",
+    "summary": "James combined perfect attendance with top-end speed, giving him one of the most complete all-around recap profiles on the board.",
+    "awards": ["Ironman award", "Fastest hands", "Best all-around form"],
     "stats": {
       "gamesPlayed": 243,
-      "perfectGames": 11,
-      "average": 21.47,
-      "fastest": "0:03",
-      "slowest": "2:21",
-      "mode": "7 (12 times)",
-      "consistencyRating": 34.91,
-      "daysPlayed": "243 / 243 (100%)"
-    },
-    "summary": "James combined perfect attendance with top-end speed, giving him one of the most complete all-around recap profiles on the board.",
-    "awards": [
-      "Ironman award",
-      "Fastest hands",
-      "Best all-around form"
-    ]
+      "perfectGames": 2,
+      "average": 21.18,
+      "fastest": "0:04",
+      "slowest": "2:33",
+      "mode": "10 (17 times)",
+      "consistencyRating": 21.47,
+      "daysPlayed": "240 / 251 (95.6%)",
+      "avgBacktracks": 2.75,
+      "medianTimeOfDay": "08:55",
+      "daysActive": 251,
+      "daysMissed": 11,
+      "totalBacktracks": 636,
+      "totalTime": 5147
+    }
   },
   {
     "id": 4,
@@ -74,22 +86,24 @@
     "title": "Luke",
     "image": "/cards/luke_final.png",
     "accent": "#5ea8ff",
+    "summary": "Luke's page tells the story of a player with serious upside, mixing efficient low scores with enough volume to stay in the conversation all season.",
+    "awards": ["Upside pick", "Balanced scorer", "Sneaky efficient"],
     "stats": {
-      "gamesPlayed": 214,
-      "perfectGames": 6,
-      "average": 24.63,
-      "fastest": "0:05",
-      "slowest": "3:01",
-      "mode": "9 (9 times)",
-      "consistencyRating": 30.17,
-      "daysPlayed": "214 / 243 (88.1%)"
-    },
-    "summary": "Luke’s page tells the story of a player with serious upside, mixing efficient low scores with enough volume to stay in the conversation all season.",
-    "awards": [
-      "Upside pick",
-      "Balanced scorer",
-      "Sneaky efficient"
-    ]
+      "gamesPlayed": 178,
+      "perfectGames": 2,
+      "average": 28.47,
+      "fastest": "0:04",
+      "slowest": "3:37",
+      "mode": "11 (13 times)",
+      "consistencyRating": 33.05,
+      "daysPlayed": "177 / 230 (77.0%)",
+      "avgBacktracks": 3.2,
+      "medianTimeOfDay": "09:07",
+      "daysActive": 230,
+      "daysMissed": 53,
+      "totalBacktracks": 560,
+      "totalTime": 5067
+    }
   },
   {
     "id": 5,
@@ -97,22 +111,24 @@
     "title": "Moose",
     "image": "/cards/moose_final.png",
     "accent": "#9b7bff",
-    "stats": {
-      "gamesPlayed": 198,
-      "perfectGames": 4,
-      "average": 29.05,
-      "fastest": "0:08",
-      "slowest": "3:42",
-      "mode": "12 (11 times)",
-      "consistencyRating": 24.88,
-      "daysPlayed": "198 / 243 (81.5%)"
-    },
     "summary": "Moose had a more swingy run, but the upside flashes were real and the best days on the sheet show just how dangerous the ceiling can be.",
-    "awards": [
-      "Highest variance",
-      "Pop-off potential",
-      "Momentum player"
-    ]
+    "awards": ["Highest variance", "Pop-off potential", "Momentum player"],
+    "stats": {
+      "gamesPlayed": 139,
+      "perfectGames": 10,
+      "average": 19.47,
+      "fastest": "0:04",
+      "slowest": "5:24",
+      "mode": "6 (14 times)",
+      "consistencyRating": 33.66,
+      "daysPlayed": "138 / 165 (83.6%)",
+      "avgBacktracks": 1.61,
+      "medianTimeOfDay": "11:20",
+      "daysActive": 165,
+      "daysMissed": 27,
+      "totalBacktracks": 213,
+      "totalTime": 2706
+    }
   },
   {
     "id": 6,
@@ -120,21 +136,27 @@
     "title": "Red",
     "image": "/cards/red_final.png",
     "accent": "#e4547a",
-    "stats": {
-      "gamesPlayed": 231,
-      "perfectGames": 7,
-      "average": 22.94,
-      "fastest": "0:04",
-      "slowest": "2:47",
-      "mode": "8 (10 times)",
-      "consistencyRating": 32.56,
-      "daysPlayed": "231 / 243 (95.1%)"
-    },
     "summary": "Red paired strong attendance with a sharp average, landing in that sweet spot where pressure moments still felt very manageable.",
     "awards": [
       "Clutch performer",
       "Top-tier attendance",
       "Pressure-proof pace"
-    ]
+    ],
+    "stats": {
+      "gamesPlayed": 248,
+      "perfectGames": 9,
+      "average": 23.99,
+      "fastest": "0:04",
+      "slowest": "2:53",
+      "mode": "8 (32 times)",
+      "consistencyRating": 30.77,
+      "daysPlayed": "248 / 251 (98.8%)",
+      "avgBacktracks": 2.33,
+      "medianTimeOfDay": "07:41",
+      "daysActive": 251,
+      "daysMissed": 3,
+      "totalBacktracks": 550,
+      "totalTime": 5949
+    }
   }
 ]
