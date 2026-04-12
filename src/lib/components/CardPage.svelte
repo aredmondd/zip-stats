@@ -4,18 +4,26 @@
   export let card;
   export let onNavigate;
 
-  const filters = ["7 days", "14 days", "30 days", "60 days", "90 days", "Since Last Recap", "All"];
-
-    function formatTime(seconds) {
-        if (seconds < 3600) {
-            const m = Math.floor(seconds / 60);
-            const s = seconds % 60;
-            return `${m}:${String(s).padStart(2, '0')}`;
-        }
-        const h = Math.floor(seconds / 3600);
-        const m = Math.floor((seconds % 3600) / 60);
-        return `${h}h ${m}m`;
+  function formatTime(seconds) {
+    if (seconds < 3600) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
     }
+
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    return `${h}h ${m}m`;
+  }
+
+  function downloadCard() {
+    const link = document.createElement("a");
+    link.href = card.image;
+    link.download = `${card.slug}-playing-card.png`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
 </script>
 
 <section class="card-page" style={`--accent:${card.accent};`}>
@@ -30,26 +38,28 @@
 
     <div class="card-content">
       <div>
-          <div class="card-header">
-                <h1>{card.title}</h1>
-                <button class="filter-pill">Download my playing card!</button>
-          </div>
+        <div class="card-header">
+          <h1>{card.title}</h1>
+          <button class="download-button" type="button" on:click={downloadCard}>
+            Download my playing card
+          </button>
+        </div>
 
-          <div class="stats-block">
-            <h4>Games played: <span class="orange-text">{card.stats.gamesPlayed}</span></h4>
-            <h4>Perfect games: <span class="orange-text">{card.stats.perfectGames}</span></h4>
-            <h4>Average time: <span class="orange-text">{card.stats.average}</span></h4>
-            <h4>Fastest: <span class="orange-text">{card.stats.fastest}</span></h4>
-            <h4>Slowest: <span class="orange-text">{card.stats.slowest}</span></h4>
-            <h4>Mode: <span class="orange-text">{card.stats.mode}</span></h4>
-            <h4>Consistency Rating: <span class="orange-text">{card.stats.consistencyRating}</span></h4>
-            <h4>Days played: <span class="orange-text">{card.stats.daysPlayed}</span></h4>
-            <span class="newtext">New Data Points!</span>
-            <h4>Total time played: <span class="orange-text" >{formatTime(card.stats.totalTime)}</span></h4>
-            <h4>Average backtracks: <span class="orange-text" >{card.stats.avgBacktracks}</span></h4>
-            <h4>Total backtracks: <span class="orange-text" >{card.stats.totalBacktracks}</span></h4>
-            <h4>Median time of day played: <span class="orange-text" >{card.stats.medianTimeOfDay}</span></h4>
-          </div>
+        <div class="stats-block">
+          <h4>Games played: <span class="orange-text">{card.stats.gamesPlayed}</span></h4>
+          <h4>Perfect games: <span class="orange-text">{card.stats.perfectGames}</span></h4>
+          <h4>Average time: <span class="orange-text">{card.stats.average}</span></h4>
+          <h4>Fastest: <span class="orange-text">{card.stats.fastest}</span></h4>
+          <h4>Slowest: <span class="orange-text">{card.stats.slowest}</span></h4>
+          <h4>Mode: <span class="orange-text">{card.stats.mode}</span></h4>
+          <h4>Consistency Rating: <span class="orange-text">{card.stats.consistencyRating}</span></h4>
+          <h4>Days played: <span class="orange-text">{card.stats.daysPlayed}</span></h4>
+          <span class="newtext">New Data Points!</span>
+          <h4>Total time played: <span class="orange-text">{formatTime(card.stats.totalTime)}</span></h4>
+          <h4>Average backtracks: <span class="orange-text">{card.stats.avgBacktracks}</span></h4>
+          <h4>Total backtracks: <span class="orange-text">{card.stats.totalBacktracks}</span></h4>
+          <h4>Median time of day played: <span class="orange-text">{card.stats.medianTimeOfDay}</span></h4>
+        </div>
       </div>
 
       <div class="notes-panel">
@@ -67,11 +77,11 @@
 
 <style>
 
-    .newtext {
-        font-style: italic;
-        padding-top: 10px ;
-        color: #CFFDBC;
-    }
+  .newtext {
+    padding-top: 0.65rem;
+    color: #cffdbc;
+    font-style: italic;
+  }
 
   .card-page {
     display: grid;
@@ -82,7 +92,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     margin-bottom: 15px;
+    flex-wrap: wrap;
   }
 
   .back-link {
@@ -136,14 +148,7 @@
     line-height: 0.95;
   }
 
-  .filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .filter-pill {
+  .download-button {
     border: 2px solid rgba(255, 255, 255, 0.2);
     background: transparent;
     color: #fff7ef;
@@ -155,7 +160,7 @@
     transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
   }
 
-  .filter-pill:hover{
+  .download-button:hover {
     background: color-mix(in srgb, var(--accent) 75%, white 5%);
     border-color: transparent;
     color: #1b1210;
@@ -172,10 +177,6 @@
     font-size: 1.08rem;
     font-weight: 500;
     color: rgba(255, 247, 239, 0.6);
-  }
-
-  .stats-block strong {
-    font-weight: 800;
   }
 
   .notes-panel {
@@ -212,12 +213,11 @@
     font-weight: 700;
   }
 
-    .orange-text {
-        color: #ff5b14;
-        opacity: 0.8;
-        font-weight: bold;
-
-    }
+  .orange-text {
+    color: #ff5b14;
+    opacity: 0.8;
+    font-weight: bold;
+  }
 
   @media (max-width: 980px) {
     .page-shell {
@@ -235,7 +235,7 @@
       border-radius: 1.5rem;
     }
 
-    .filter-pill {
+    .download-button {
       font-size: 0.95rem;
     }
 
