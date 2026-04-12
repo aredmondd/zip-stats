@@ -63,7 +63,7 @@
     "title": "James",
     "image": "/cards/james_final.png",
     "accent": "#69b578",
-    "summary": "James brought the earliest median start time and nearly perfect attendance, logging one of the most complete all-around profiles — the kind of player who shows up every day and gets it done before anyone else is awake.",
+    "summary": "James logs one of the most complete all-around profiles — the kind of player who shows up every day and gets it done before most players are even awake. He's also notorious for crashing out in the group chat and forgetting to play zip.",
     "awards": [
       "Ironman award",
       "Earliest bird in the group",
@@ -92,7 +92,7 @@
     "title": "Luke",
     "image": "/cards/luke_final.png",
     "accent": "#5ea8ff",
-    "summary": "Luke's page is defined by variance — the highest consistency rating in the group cuts both ways, with real upside flashes mixed in with the rough patches. Two perfect games show the ceiling is there when it clicks.",
+    "summary": "Luke's page is defined by variance — a high consistency rating in the group cuts both ways, with real upside flashes mixed in with the rough patches. Two perfect games show the ceiling is there when it clicks.",
     "awards": ["Highest variance player", "Most missed days", "Sneaky upside"],
     "stats": {
       "gamesPlayed": 178,
